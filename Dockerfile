@@ -4,7 +4,8 @@ WORKDIR /app
 
 # 必要なファイルをコピー
 COPY requirements.txt .
-COPY chunk_text.ipynb .
+#COPY chunk_text.ipynb .
+COPY index_scenarios.py .
 COPY senarios/ ./senarios/
 
 # Linuxベースの信頼性強化
@@ -20,4 +21,4 @@ RUN pip install --upgrade pip && \
     python -m nltk.downloader punkt
 
 # Jupyter起動（任意で調整）
-CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--allow-root", "--NotebookApp.token=''", "--NotebookApp.password=''"]
+#CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--allow-root", "--NotebookApp.token=''", "--NotebookApp.password=''"]
